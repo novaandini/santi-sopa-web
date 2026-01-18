@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&display=swap"
+    rel="stylesheet">
+
+  <!-- Boxicon -->
+   <!-- Link Remix-icon -->
+   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet"/>
+
+   <!-- Link Swipper -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+   <!-- Link Box-icon -->
+   <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"> 
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- My Style -->
+  <link rel="stylesheet" href="http://localhost:8000/style.css">
+  
+  <!--Alpine JS-->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="http://localhost:8000/App.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar start -->
+  <nav class="navbar" x-data>
+    <a href="#" class="navbar-logo">Santi<span>Sopa</span>.</a>
+    
+    <div class="navbar-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/products">Produk</a>
+    </div>
+
+    <div class="navbar-extra">
+      <a href="#" id="search-button"><i></i></a>
+      <a href="#" id="shopping-cart-button">
+        <i data-feather="shopping-cart"></i>
+      <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span>
+      </a>
+      <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+      <a href="#" id="user"><i data-feather="user"></i></a>
+
+      <!--Sambungkan user-->
+
+    <!-- -->
+    </div>
+
+    <!-- Shopping Cart start -->
+    <div class="shopping-cart">
+      <template x-for="(item, index) in $store.cart.items" x-keys="index">
+      <div class="cart-item">
+        <img :src="'jpg1-5/' + item.img" :alt="item.name">
+        <div class="item-detail">
+          <h3 x-text="item.name"></h3>
+          <div class="item-price">
+            <span x-text="rupiah(item.price)"></span> &times;
+            <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
+            <span x-text="item.quantity"></span>
+            <button id="add" @click="$store.cart.add(item)">&plus;</button> &equals;
+            <span x-text="rupiah(item.total)"></span>
+          </div>
+        </div>
+      </div>
+    </template>
+    <h4 x-show="!$store.cart.items.length" style="margin: top 10rem;">Cart is Empty</h4>
+    <h4 x-show="$store.cart.items.length">Total : <span x-text="rupiah($store.cart.total)"></span></h4>
+
+    <div class="form-container" x-show="$store.cart.items.length">
+      <form action="" id="checkoutForm">
+        <h5>Form Pemesanan</h5>
+
+        <label for="name">
+          <span>Full Name</span>
+          <input type="text" name="name" id="name" required>
+        </label>
+        <label for="address">
+          <span>Alamat</span>
+          <input type="text" name="address" id="address" required>
+        </label>
+        <label for="email">
+          <span>Email</span>
+          <input type="email" name="email" id="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+        </label>
+        <label for="phone">
+          <span>Phone</span>
+          <input type="tel" name="phone" id="phone" autocomplete="off" required>
+        </label>
+        
+
+
+        <button class="checkout-button" type="submit" id="checkout-button"
+        value="checkout">Checkout</button>
+      </form>
+    </div>
+    </div>
+    <!-- Shopping Cart end -->
+
+  </nav>
+  <!-- Navbar end -->
+
+  <!-- Products Section start -->
+  <section class="products" id="products" x-data="products">
+    <h2><span>Produk</span> Kami</h2>
+  
+
+    <div class="row">
+      <!-- <template x-for="(item, index) in items" x-key="index">
+      <div class="product-card">
+        <div class="product-icons">
+          <a href="#" @click.prevent="$store.cart.add(item)">
+        <svg
+            width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+         <use href="jpg1-5/feather-sprite.svg#shopping-cart" />
+        </svg>
+          </i></a>
+          </a>
+        </div>
+        <div class="product-image">
+          <img :src="'jpg1-5/' + item.img" :alt="item.name">
+        </div>
+        <div class="product-content">
+          <h3 x-text="item.name"></h3>
+          <div class="product-stars">
+            <svg
+            width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+         <use href="jpg1-5/feather-sprite.svg#star" />
+        </svg>
+        <svg
+        width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+     <use href="jpg1-5/feather-sprite.svg#star" />
+    </svg>
+      <svg
+        width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+      <use href="jpg1-5/feather-sprite.svg#star" />
+    </svg>
+    <svg
+      width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+    <use href="jpg1-5/feather-sprite.svg#star" />
+    </svg>
+    <svg
+      width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+    <use href="jpg1-5/feather-sprite.svg#star" />
+    </svg>
+          </div>
+          <div class="product-price"><span x-text="rupiah(item.price)"></span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icons">
+          <a href="#"><i data-feather="shopping-cart"></i></a>
+        </div>
+        <div class="product-image">
+          <img src="" alt="Product 1">
+        </div>
+        <div class="product-content">
+          <h3>Kaos Barong</h3>
+          <div class="product-stars">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star"class="star-full"></i>
+            <i data-feather="star"class="star-full"></i>
+            <i data-feather="star"class="star-full"></i>
+          </div>
+          <div class="product-price">IDR 80K <span>IDR 100K</span></div>
+        </div>
+      </div>
+      </template> -->
+    <% for (product of products) { %>
+      <div class="product-card">
+        <div class="product-icons">
+          <a href="#" @click.prevent="$store.cart.add(item)">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <i data-feather="shopping-cart"></i>
+              <use href="jpg1-5/feather-sprite.svg#shopping-cart" />
+            </svg>
+          </a>
+        </div>
+        <!-- <div class="product-icons">
+          <a href="#"><i data-feather="shopping-cart"></i></a>
+        </div> -->
+        <div class="product-image">
+          <img src="http://localhost:8000/img/1.jpg" alt="Product 1">
+        </div>
+        <div class="product-content">
+          <h3><%= product.nama %></h3>
+          <div class="product-stars">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+          </div>
+          <div class="product-price"><%= product.harga %></div>
+          <div class="product-price"><%= product.stok %></div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <form action="http://localhost:8000/tambah" method="post" id="form">
+      <h1>Form Tambah Data Produk</h1>
+      <label for="nama">Nama Produk</label>
+      <input type="text" name="nama" id="nama">
+      <div class="" id="error"></div>
+      <br>
+      <label for="harga">Harga</label>
+      <input type="text" name="harga" id="harga">
+      <p>Input berupa angka dalam Rupiah</p>
+      <br>
+      <label for="stok">Stok</label>
+      <input type="text" name="stok" id="stok">
+      <br>
+      <button type="submit">Tambah Data!</button>
+  </form>
+  </section>
+  <!-- Products Section end -->
+
+  <!-- Footer start -->
+  <footer>
+    <div class="row">
+        <div class="col">
+            <h1 class="logo">Santi Sopa</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit esse veniam officiis accusamus illo pariatur tempore optio illum ipsum, sunt expedita maxime temporibus et animi modi minus enim! Fuga, molestiae.</p>
+        </div>
+        <div class="col">
+            <h3>Office <div class="underline"><span></span></div> </h3>
+            <p>Jln Hos Cokroaminoto</p>
+            <p>Denpasar, Bali</p>
+            <p>No. 84, 80116</p>
+            <p class="email-id">SantiSopa@gmail.com</p>
+            <h4>+62 857-3865-9535</h4>
+        </div>
+        <div class="col">
+            <h3>Links <div class="underline"><span></span></div> </h3>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Product</a></li>
+            </ul>
+        </div>
+        <div class="col">
+            <h3>Newsletter <div class="underline"><span></span></div> </h3>
+            <form1>
+                <i class="far fa-envelope"></i>
+                <input type="email" placeholder="Enter your email id" required>
+                <button type="submit"><i class="fas fa-arrow-right"></i></button>
+            </form1>
+            <div class="social-icons">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-whatsapp"></i>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <p class="copyright">Santi Sopa &copy; 2024</p>
+</footer>
+   
+  <!-- Footer end -->
+
+  <!-- Modal Box Item Detail start -->
+  <div class="modal" id="item-detail-modal">
+    <div class="modal-container">
+      <a href="#" class="close-icon"><i data-feather="x"></i></a>
+      <div class="modal-content">
+        <img src="Photo Produk/Balinese Natural Rattan Bag.jpeg" alt="Product 1">
+        <div class="product-content">
+          <h3>Balinnese Natural Rattan Bag</h3>
+          <p>Tas yang dibuat dari Rotan dan dibentuk tas berbentuk Bulat dengan Rotan khas Bali</p>
+          <div class="product-stars">
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star" class="star-full"></i>
+            <i data-feather="star"></i>
+          </div>
+          <div class="product-price">IDR 150k</div>
+          <a href="#"><i data-feather="shopping-cart"></i> <span>add to cart</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Box Item Detail end -->
+
+  <!-- Feather Icons -->
+  <script>
+    feather.replace()
+  </script>
+
+  <!-- My Javascript -->
+   <!-- <script>
+    document.addEventListener('alpine:init', () => {
+    Alpine.data('products', () => ({
+        items: [
+          <%  for (product of products) { %>
+            { id: <%= product.id %>, name: 'Bali Tas Ratan', img:'1.jpg', price: 200000 },
+            { id: 2, name: 'Dream Catcher', img:'2.jpg', price: 150000 },
+            { id: 3, name: 'Kaos Barong', img:'3.jpg', price: 80000 },
+            { id: 4, name: 'Bali Tas Rotan Motif Biasa', img:'4.jpg', price: 175000 },
+            { id: 5, name: 'Bali Tas Rotan Motif Bunga', img:'5.jpg', price: 250000 },
+          <% } %>
+ ],
+    }));
+
+
+
+    Alpine.store('cart', {
+        items: [],
+        total: 0,
+        quantity: 0,
+        add(newItem) {
+            // cek apakah ada brg yg sama di cart
+
+            const cartItem = this.items.find((item) => item.id === newItem.id);
+            
+
+            // jika belum ada / cart masi kosonk
+            if(!cartItem) {
+                this.items.push({...newItem, quantity: 1, total: newItem.price});
+                this.quantity++;
+                this.total += newItem.price;
+            } else {
+                // jika brg sdh ada, cek apakah barang beda atau sama dengan yang ada di cart
+                this.items = this.items.map((item) => {
+                // jika barang berbeda
+                    if(item.id !== newItem.id) {
+                        return item;
+                    } else {
+                // jika barang sdh ada, tambah quantity dan totalny
+                    item.quantity++;
+                    item.total = item.price * item.quantity;
+                    this.quantity++;
+                    this.total += item.price;
+                    return item;
+                    }
+                });
+            }
+        },
+        remove(id) {
+            // ambil item yang mau diremove berdasarkan id nya
+            const cartItem = this.items.find((item) => item.id === id);
+
+            // jika item lbih dari 1
+            if(cartItem.quantity > 1) {
+                // telusuri 1 1
+                this.items = this.items.map((item) => {
+                    // jika bukan barang yang diklik
+                    if(item.id !== id) {
+                        return item;
+                    } else {
+                        item.quantity--;
+                        item.total = item.price*item.quantity;
+                        this.quantity--;
+                        this.total -= item.price;
+                        return item;
+                    }
+                });
+            } else if (cartItem.quantity === 1) {
+                // jika item sisa 1
+                this.items = this.items.filter((item) => item.id !== id);
+                this.quantity--;
+                this.total -= cartItem.price;
+            }
+        },
+    });
+});
+
+// konversi ke Rupiah
+const rupiah= (number) => {
+    return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR', 
+    minimumFractionDigits: 0,
+    }).format(number);
+};
+
+
+  </script> -->
+
+  <script src="http://localhost:8000/script.js"></script>
+</body>
+
+</html>
